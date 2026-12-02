@@ -834,10 +834,13 @@ export function createApp(opts: CreateAppOptions) {
     // moved to another of its users (same mailbox reconnected, `reuse`).
     const notOwner = ownerMismatch(c, grant);
     if (notOwner) return notOwner;
+    // The grant row goes last: if any step fails, the host's retry still finds
+    // the grant and redoes every step (each one is idempotent) instead of
+    // answering 404 and leaving the cached messages behind (#88).
     await opts.vault.destroy(grantId);
     getAccessTokenCache().invalidate(grantId);
-    await opts.store.deleteGrant(grantId, tenantId);
     await opts.store.deleteMessages(grantId);
+    await opts.store.deleteGrant(grantId, tenantId);
     return c.body(null, 204);
   });
 
