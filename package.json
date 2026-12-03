@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@inboxlink/server": "workspace:*",
-    "hono": "^4.13.13"
+    "hono": "^4.13.16"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
